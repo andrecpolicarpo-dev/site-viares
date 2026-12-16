@@ -4,8 +4,8 @@ CONFIGURAÇÃO CENTRAL
 2) Preencha GA4 e Google Ads quando as contas estiverem prontas.
 */
 window.VIARES_CONFIG = {
-  whatsappNumber: "", // exemplo: "5511999999999"
-  whatsappDefaultMessage: "Olá! Encontrei a Viares Engenharia pelo Google e gostaria de conversar sobre uma demanda técnica.",
+  whatsappNumber: "5561982202497", // exemplo: "5511999999999"
+  whatsappDefaultMessage: "Olá, André! Sou síndico e gostaria de conversar sobre meu condomínio.",
   email: "contato@viares.eng.br",
   domain: "https://www.viares.eng.br",
   ga4MeasurementId: "",       // exemplo: G-XXXXXXXXXX
