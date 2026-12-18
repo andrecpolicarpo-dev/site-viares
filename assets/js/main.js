@@ -1,4 +1,10 @@
 (() => {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T4R6QKF5';
+  document.head.appendChild(tag);
   const C = window.VIARES_CONFIG || {};
   const $ = (s,r=document) => r.querySelector(s);
   const $$ = (s,r=document) => [...r.querySelectorAll(s)];
@@ -35,6 +41,15 @@
     const span = el.querySelector('[data-email-text]');
     if(span) span.textContent = email; else if(!el.children.length) el.textContent = email;
     if(el.tagName === 'A') el.href = `mailto:${email}`;
+  });
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const url = new URL(link.href, location.href);
+    if (url.hostname === 'wa.me' || url.hostname === 'api.whatsapp.com') {
+      window.dataLayer.push({event: 'viares_whatsapp_click'});
+    }
   });
 
   const form = $('[data-lead-form]');
